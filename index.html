@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2ead9">
+<title>Storie Interattive — Biblioteca</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=EB+Garamond:wght@400;500;600&display=swap');
+:root{--paper:#f2ead9;--paper-light:#faf6ed;--paper-deep:#e5d8bf;--ink:#35372e;--muted:#777568;--sage:#78866c;--sage-dark:#52634b;--rust:#986e50;--line:#d8cbb2;--serif:'EB Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:var(--sans);background-color:var(--paper);background-image:radial-gradient(ellipse at 15% 10%,#fff9e8a8,transparent 38%),radial-gradient(ellipse at 90% 50%,#d6c6a322,transparent 35%);min-height:100vh}
+button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}
+.site-header{max-width:1180px;margin:auto;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid #d8cbb280}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border:1px solid var(--sage);border-radius:50%;display:grid;place-items:center;color:var(--sage-dark);font-family:var(--serif);font-size:25px;font-style:italic}.brand-name{font:600 16px var(--serif);letter-spacing:.13em;text-transform:uppercase}.brand-tag{font-size:9px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.nav{display:flex;align-items:center;gap:8px}.nav button{border:0;background:transparent;color:var(--muted);padding:10px 13px;font-size:12px}.nav button.active,.nav button:hover{color:var(--sage-dark)}.nav button.active{border-bottom:1px solid var(--sage-dark)}
+main{max-width:1180px;margin:auto;padding:30px 28px 80px}
+.hero{min-height:440px;display:grid;grid-template-columns:1.02fr .98fr;background:var(--paper-light);border:1px solid var(--line);position:relative;overflow:hidden;box-shadow:0 16px 42px #57462b0d}
+.hero-copy{padding:clamp(34px,6vw,76px);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:var(--sage-dark);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:400}h1{font-size:clamp(42px,5.4vw,70px);line-height:.98;letter-spacing:-.025em;margin:20px 0 18px;max-width:520px}
+.hero-copy p{font:19px/1.6 var(--serif);color:#69685c;max-width:440px;margin:0 0 26px}
+.primary{display:inline-flex;align-items:center;gap:20px;background:var(--sage-dark);border:1px solid var(--sage-dark);color:#fff9ed;padding:14px 19px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;width:max-content;transition:.2s}
+.primary:hover{background:#3f503a;transform:translateY(-2px)}
+.hero-art{position:relative;min-height:360px;background:linear-gradient(145deg,#c8c8a9,#87967a 48%,#64775f);overflow:hidden}
+.hero-art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 60% 48%,#f0e5c6a6 0 8%,transparent 34%),linear-gradient(180deg,#f3ead022,#263b2b55)}
+.sun{position:absolute;width:145px;height:145px;border-radius:50%;background:#e8d9ad99;top:15%;left:44%;filter:blur(1px)}
+.tree{position:absolute;bottom:-7%;width:0;height:0;border-left:95px solid transparent;border-right:95px solid transparent;border-bottom:310px solid #435b48;filter:drop-shadow(12px 0 0 #536b50)}
+.tree.t1{left:4%;transform:scale(.9)}.tree.t2{left:30%;transform:scale(1.15);border-bottom-color:#53694d}.tree.t3{right:1%;transform:scale(.8);border-bottom-color:#3e5544}
+.path{position:absolute;bottom:-4%;left:35%;width:42%;height:65%;background:#d6c69d;clip-path:polygon(45% 0,58% 0,100% 100%,0 100%);opacity:.85}
+.birds{position:absolute;top:27%;left:22%;font:28px var(--serif);color:#435b48;letter-spacing:16px;transform:rotate(-8deg)}
+.art-caption{position:absolute;bottom:22px;right:24px;color:#fff9e9;font:italic 16px var(--serif);text-shadow:0 1px 5px #263b2b}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:58px 0 20px;gap:15px}.section-head h2{font-size:35px;margin:0}.section-note{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 20px}.filter{border:1px solid var(--line);background:#f8f2e7;color:var(--muted);padding:8px 13px;font-size:11px}.filter.active{background:#e1e5d8;border-color:#aab49d;color:var(--sage-dark)}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.book-card{background:var(--paper-light);border:1px solid var(--line);transition:.25s;overflow:hidden}.book-card:hover{transform:translateY(-4px);box-shadow:0 15px 32px #57462b12}
+.cover{height:220px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#f8f1df}
+.cover:before{content:"";position:absolute;inset:12px;border:1px solid #f4eddb88}
+.cover:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 0 24%,#26372b30 78%)}
+.cover.forest{background:radial-gradient(ellipse at 50% 40%,#c6c39a 0 7%,transparent 45%),linear-gradient(145deg,#71856c,#344b3b)}
+.cover.castle{background:radial-gradient(ellipse at 50% 30%,#e0cba3 0 8%,transparent 30%),linear-gradient(145deg,#858a84,#4c5c58)}
+.cover.library{background:radial-gradient(ellipse at 50% 30%,#d9b986 0 8%,transparent 35%),linear-gradient(145deg,#8c745b,#403e36)}
+.cover-symbol{position:relative;z-index:1;font:italic 64px var(--serif);opacity:.88;text-shadow:0 2px 8px #25312655}
+.cover-title{position:absolute;z-index:2;bottom:29px;left:25px;right:25px;font:italic 23px/1.05 var(--serif);text-shadow:0 2px 7px #26312699}
+.book-info{padding:19px 20px 21px}.genre{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--sage-dark)}.book-info h3{font-size:25px;line-height:1.08;margin:9px 0}.book-info p{font:15px/1.5 var(--serif);color:var(--muted);min-height:45px;margin:0 0 15px}
+.text-link{border:0;border-bottom:1px solid var(--rust);background:transparent;color:var(--rust);padding:0 0 4px;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+.about-strip{margin-top:58px;padding:34px;background:#e6dfce;border:1px solid var(--line);display:flex;justify-content:space-between;gap:30px;align-items:center}.about-strip h2{font-size:30px;margin:0 0 8px}.about-strip p{font:16px/1.55 var(--serif);color:var(--muted);max-width:640px;margin:0}
+.page-title{font:42px var(--serif);margin:10px 0 24px}.reader{max-width:800px;margin:15px auto;background:var(--paper-light);border:1px solid var(--line);padding:clamp(25px,6vw,65px);box-shadow:0 16px 42px #57462b0d;position:relative}
+.reader:before{content:"";position:absolute;inset:12px;border:1px solid #dfd3bc;pointer-events:none}
+.reader-top,.reader-content{position:relative;z-index:1}.reader-top{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:14px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.progress{height:2px;background:#e5dccb;margin:18px 0 35px}.progress span{display:block;height:100%;width:10%;background:var(--sage)}
+.chapter-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-dark)}.reader h2{font-size:42px;line-height:1.04;margin:12px 0 24px}.story-text{white-space:pre-line;font:20px/1.8 var(--serif);color:#4b4a40}
+.choices{display:grid;gap:10px;margin-top:30px}.choice{background:#f1eadb;border:1px solid #d9cdb6;text-align:left;padding:14px 17px;color:var(--ink);font:16px var(--serif);transition:.2s}.choice:hover{border-color:var(--sage);background:#e9ecdf}
+.reader-actions{display:flex;justify-content:space-between;margin-top:25px;padding-top:17px;border-top:1px solid var(--line)}.ghost{background:transparent;border:0;color:var(--rust);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.hidden{display:none!important}.empty{padding:25px;border:1px dashed var(--line);background:var(--paper-light);color:var(--muted);font:17px var(--serif)}
+footer{max-width:1180px;margin:auto;padding:25px 28px 40px;border-top:1px solid #d8cbb280;text-align:center;color:var(--muted);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+
+.sound-dock{max-width:800px;margin:12px auto 16px;padding:13px 17px;background:#e7dfce;border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.sound-brand{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.18em;color:var(--sage-dark);font-weight:600}
+.sound-dot{width:7px;height:7px;background:var(--sage);border-radius:50%;box-shadow:0 0 0 4px #78866c22}
+.sound-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sound-btn{background:var(--paper-light);border:1px solid var(--line);padding:8px 10px;color:var(--ink);font-size:10px}
+.sound-btn.active{background:#dce3d4;border-color:#aab69d;color:var(--sage-dark)}
+.volume-control{display:flex;align-items:center;gap:7px;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.volume-control input{width:75px;accent-color:var(--sage-dark)}
+.audio-note{width:100%;font-size:10px;color:var(--muted);line-height:1.4}
+.scene-figure{margin:0 0 26px;background:#e2ddc9;border:1px solid var(--line);padding:8px;position:relative}
+.scene-figure img{display:block;width:100%;max-height:350px;object-fit:cover;aspect-ratio:16/8}
+.scene-figure figcaption{text-align:right;font:italic 13px var(--serif);color:var(--muted);padding:7px 5px 1px}
+
+@media(max-width:760px){.site-header{padding:18px;align-items:flex-start;flex-direction:column}.nav{width:100%;justify-content:space-between}.nav button{padding:9px 7px;font-size:11px}main{padding:18px 16px 55px}.hero{grid-template-columns:1fr}.hero-art{min-height:260px;grid-row:1}.hero-copy{padding:32px 26px}.book-grid{grid-template-columns:1fr 1fr;gap:12px}.cover{height:175px}.book-info{padding:15px}.book-info h3{font-size:21px}.book-info p{font-size:14px}.section-head{margin-top:42px}.about-strip{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.book-grid{grid-template-columns:1fr}.cover{height:210px}.book-info p{min-height:0}.section-head h2{font-size:30px}.reader h2{font-size:34px}.story-text{font-size:18px}}
+</style></head>
+<body>
+<header class="site-header">
+ <a class="brand" href="#" onclick="showPage('home');return false"><span class="brand-mark">S</span><span><span class="brand-name">Storie Interattive</span><span class="brand-tag">Ogni scelta apre una nuova storia</span></span></a>
+ <nav class="nav"><button class="active" data-page="home">Biblioteca</button><button data-page="saved">I miei libri</button><button data-page="about">Il progetto</button></nav>
+</header>
+<main>
+<section id="home">
+ <div class="hero">
+  <div class="hero-copy"><div class="eyebrow">Una biblioteca di mondi da esplorare</div><h1>Non leggere soltanto.<br><em>Vivi</em> la storia.</h1><p>Apri un libro, segui gli indizi e scegli il tuo cammino. In queste pagine, ogni decisione può cambiare il finale.</p><button class="primary" onclick="startStory('forest')">Esplora la prima avventura <span>→</span></button></div>
+  <div class="hero-art" role="img" aria-label="Illustrazione stilizzata ad acquerello di una foresta"><div class="sun"></div><div class="birds">⌁　⌁</div><div class="tree t1"></div><div class="tree t2"></div><div class="tree t3"></div><div class="path"></div><div class="art-caption">La foresta ti sta aspettando</div></div>
+ </div>
+ <div class="section-head"><div><div class="eyebrow">Scegli il tuo prossimo viaggio</div><h2>La biblioteca</h2></div><span class="section-note">01 avventura disponibile</span></div>
+ <div class="filters"><button class="filter active" data-filter="Tutti">Tutti</button><button class="filter" data-filter="Fantasy">Fantasy</button><button class="filter" data-filter="Mistero">Mistero</button><button class="filter" data-filter="Avventura">Avventura</button></div>
+ <div class="book-grid" id="library"></div>
+ <div class="about-strip"><div><div class="eyebrow">Storie da vivere, non solo da leggere</div><h2>La scelta è tua.</h2><p>Ogni avventura è un piccolo universo fatto di parole, immagini, enigmi e strade che si dividono. Non esiste un solo modo di arrivare alla fine.</p></div><span style="font:italic 42px var(--serif);color:var(--sage)">✧</span></div>
+</section>
+<section id="saved" class="hidden"><div class="eyebrow">Il tuo viaggio continua</div><h1 class="page-title">I miei libri</h1><div id="savedList"></div></section>
+<section id="about" class="hidden"><div class="reader"><div class="reader-content"><div class="eyebrow">Il progetto</div><h2>Una storia, infinite possibilità.</h2><p class="story-text">Storie Interattive è una biblioteca digitale di racconti a bivi. Ogni avventura è costruita come un libro: capitoli, illustrazioni, scelte e finali differenti.</p><p class="story-text">Questa prima versione è una piccola biblioteca in crescita. Puoi esplorare la storia dimostrativa e ritrovare i tuoi progressi sullo stesso dispositivo, senza creare un account.</p></div></div></section>
+<section id="readerPage" class="hidden">
+<div class="sound-dock">
+ <div class="sound-brand"><span class="sound-dot"></span><span>ATMOSFERA SONORA</span></div>
+ <div class="sound-controls">
+  <button id="musicToggle" class="sound-btn" onclick="toggleMusic()">♫ <span id="musicLabel">Attiva colonna sonora</span></button>
+  <button id="sfxToggle" class="sound-btn" onclick="toggleSfx()">♧ <span id="sfxLabel">Effetti sonori attivi</span></button>
+  <label class="volume-control">Volume <input id="volume" type="range" min="0" max="1" step=".05" value=".55" oninput="setVolume(this.value)"></label>
+ </div>
+ <audio id="musicAudio" loop preload="none"></audio>
+ <audio id="effectAudio" preload="auto"></audio>
+ <div class="audio-note" id="audioNote">La colonna sonora e gli effetti si attivano quando saranno aggiunti i file audio della storia.</div>
+</div>
+<div class="reader">
+<div class="reader-content"><div class="reader-top"><span id="storyName">Il mistero della foresta incantata</span><span id="chapterCount">SEZIONE 1</span></div><div class="progress"><span id="progressBar"></span></div><div class="chapter-label" id="chapterLabel"></div><h2 id="chapterTitle"></h2><figure class="scene-figure"><img id="sceneImage" src="assets/images/scene-forest.svg" alt="Illustrazione della scena"><figcaption id="sceneCaption">La foresta incantata</figcaption></figure><div class="story-text" id="chapterText"></div><div class="choices" id="choices"></div><div class="reader-actions"><button class="ghost" onclick="goBack()">← Indietro</button><button class="ghost" onclick="saveAndExit()">Salva e chiudi</button></div></div></div></section>
+</main><footer>STORIE INTERATTIVE · UNA BIBLIOTECA DA VIVERE</footer>
+<script>
+const stories={forest:{id:'forest',title:'Il mistero della foresta incantata',genre:'Fantasy · Mistero',tags:['Fantasy','Mistero'],desc:'Una nebbia insolita avvolge il bosco. Un sentiero, una capanna e un segreto che attende di essere scoperto.',chapters:{
+start:{label:'L’inizio',title:'La soglia del bosco',text:'Il sole è appena scomparso dietro le colline quando raggiungi il margine della foresta. Gli alberi sono immobili. Una nebbia sottile scivola tra le radici e, da qualche parte, senti il suono di una campanella.\\n\\nDavanti a te si aprono tre possibilità. La strada che conosci è alle tue spalle; ciò che ti aspetta, invece, è un mistero.',choices:[['Segui il sentiero tra gli alberi','path'],['Esamina la vecchia capanna','cabin'],['Cerca da dove proviene la campanella','bell']]},
+path:{label:'Il sentiero',title:'Orme nella nebbia',text:'Il sentiero si restringe. Sul terreno trovi impronte fresche: non sembrano appartenere né a un uomo né a un animale. Poco più avanti, una quercia porta inciso un simbolo: un cerchio attraversato da tre linee.',choices:[['Tocca il simbolo inciso','symbol'],['Segui le impronte','clearing'],['Torna al margine del bosco','start']]},
+cabin:{label:'La capanna',title:'La porta socchiusa',text:'La capanna odora di legno bagnato. Sul tavolo riposa un diario chiuso da un piccolo fermaglio di rame. Accanto, una chiave arrugginita sembra fuori posto, come se qualcuno l’avesse lasciata apposta per te.',choices:[['Apri il diario','diary'],['Prendi la chiave ed esci','key'],['Esamina il retro della capanna','clearing']]},
+bell:{label:'Il richiamo',title:'Tre rintocchi',text:'Il suono arriva da una radura nascosta. Una piccola campana pende da un ramo, ma non c’è vento. Sotto di essa trovi un biglietto: “Quando la luna avrà un solo occhio, cerca la porta senza muro”.',choices:[['Conserva il biglietto e vai alla radura','clearing'],['Torna al sentiero','path']]},
+symbol:{label:'Il segno',title:'La memoria della quercia',text:'Appoggiando la mano sul simbolo, senti un lieve calore. La nebbia si apre per un istante e rivela una porta di pietra incastonata nel tronco. Non ha maniglia, ma tre piccoli incavi.',choices:[['Prova la chiave, se l’hai trovata','endingKey'],['Cerca altri indizi nella radura','clearing'],['Torna indietro','path']]},
+clearing:{label:'La radura',title:'La porta senza muro',text:'Al centro della radura c’è un arco di pietra isolato, senza pareti. La luna sembra riflettersi al suo interno come in uno specchio. Sul basamento è inciso lo stesso simbolo della quercia.',choices:[['Pronuncia il simbolo ad alta voce','endingWord'],['Attraversa l’arco','endingPortal'],['Ritorna al sentiero','path']]},
+diary:{label:'Il diario',title:'Una pagina strappata',text:'Il diario si apre con un piccolo scatto. Una frase è ancora chiara: “La foresta non trattiene chi sa scegliere cosa lasciare andare”. Sul margine è disegnato il simbolo della quercia.',choices:[['Memorizza il simbolo e raggiungi la radura','clearing'],['Cerca qualcosa di utile nella capanna','key']]},
+key:{label:'La chiave',title:'Un oggetto fuori posto',text:'La chiave è fredda e sorprendentemente leggera. Ha tre denti sottili, disposti come le linee del simbolo inciso sulla quercia. La infili in tasca e torni verso gli alberi.',choices:[['Vai alla quercia','symbol'],['Raggiungi la radura','clearing']]},
+endingKey:{label:'Finale segreto',title:'La serratura dimenticata',text:'La chiave entra perfettamente negli incavi. La porta si apre senza rumore e rivela una biblioteca illuminata da lucciole. Su un leggio trovi un libro con il tuo nome. La foresta ti ha riconosciuto: questa è soltanto la prima delle sue storie.',choices:[['Ricomincia l’avventura','start']],ending:true},
+endingWord:{label:'Finale',title:'La parola perduta',text:'Pronunci il simbolo come se fosse una parola antica. L’arco si riempie di luce e la nebbia si dissolve. Per un istante intravedi un mondo oltre il bosco, poi tutto torna silenzioso. Hai trovato l’uscita… ma non tutte le risposte.',choices:[['Ricomincia l’avventura','start']],ending:true},
+endingPortal:{label:'Finale',title:'Oltre la soglia',text:'Attraversi l’arco. Il terreno scompare sotto i tuoi piedi e le stelle si accendono tutt’intorno. Quando riapri gli occhi sei in un luogo sconosciuto, con una mappa tra le mani. Il viaggio è appena cominciato.',choices:[['Ricomincia l’avventura','start']],ending:true}
+}}};
+const sceneAssets={
+ start:{image:'assets/images/scene-forest.svg',caption:'Il margine della foresta',music:'assets/audio/forest-ambient.mp3',sfx:'assets/audio/night-wind.mp3'},
+ path:{image:'assets/images/scene-path.svg',caption:'Il sentiero tra gli alberi',music:'assets/audio/forest-ambient.mp3',sfx:'assets/audio/footsteps-leaves.mp3'},
+ cabin:{image:'assets/images/scene-cabin.svg',caption:'La capanna nella nebbia',music:'assets/audio/mystery-ambient.mp3',sfx:'assets/audio/old-door-creak.mp3'},
+ bell:{image:'assets/images/scene-clearing.svg',caption:'La campana nella radura',music:'assets/audio/mystery-ambient.mp3',sfx:'assets/audio/distant-bell.mp3'},
+ symbol:{image:'assets/images/scene-oak.svg',caption:'La quercia del simbolo',music:'assets/audio/mystery-ambient.mp3',sfx:'assets/audio/magical-whisper.mp3'},
+ clearing:{image:'assets/images/scene-clearing.svg',caption:'La porta senza muro',music:'assets/audio/forest-ambient.mp3',sfx:'assets/audio/stream-and-birds.mp3'},
+ diary:{image:'assets/images/scene-cabin.svg',caption:'Il diario dimenticato',music:'assets/audio/mystery-ambient.mp3',sfx:'assets/audio/pages-turning.mp3'},
+ key:{image:'assets/images/scene-cabin.svg',caption:'La chiave arrugginita',music:'assets/audio/mystery-ambient.mp3',sfx:'assets/audio/metal-key.mp3'},
+ endingKey:{image:'assets/images/scene-library.svg',caption:'La biblioteca segreta',music:'assets/audio/secret-ending.mp3',sfx:'assets/audio/magic-chime.mp3'},
+ endingWord:{image:'assets/images/scene-clearing.svg',caption:'La parola perduta',music:'assets/audio/ending-quiet.mp3',sfx:'assets/audio/magic-whoosh.mp3'},
+ endingPortal:{image:'assets/images/scene-portal.svg',caption:'Oltre la soglia',music:'assets/audio/secret-ending.mp3',sfx:'assets/audio/portal-opening.mp3'}
+};
+let currentStory='forest',current='start',history=[],musicEnabled=false,sfxEnabled=true,currentMusic='';
+const $=id=>document.getElementById(id);
+function renderLibrary(filter='Tutti'){$('library').innerHTML=Object.values(stories).filter(s=>filter==='Tutti'||s.tags.includes(filter)).map(s=>`<article class="book-card"><div class="cover forest"><div class="cover-symbol">✧</div><div class="cover-title">${s.title}</div></div><div class="book-info"><div class="genre">${s.genre}</div><h3>${s.title}</h3><p>${s.desc}</p><button class="text-link" onclick="startStory('${s.id}')">Apri il libro　→</button></div></article>`).join('')||'<div class="empty">Presto arriveranno nuove avventure.</div>'}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.page==='saved')renderSaved();showPage(b.dataset.page)}));
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderLibrary(b.dataset.filter)}));
+function showPage(p){['home','saved','about','readerPage'].forEach(x=>$(x).classList.toggle('hidden',x!==(p==='reader'?'readerPage':p)));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p))}
+function startStory(id,chapter='start',past=[]){currentStory=id;current=chapter;history=past.slice();renderChapter();showPage('reader')}
+function renderChapter(){let s=stories[currentStory],c=s.chapters[current];$('storyName').textContent=s.title;$('chapterCount').textContent='SEZIONE '+(Object.keys(s.chapters).indexOf(current)+1);$('chapterLabel').textContent=c.label;$('chapterTitle').textContent=c.title;$('chapterText').textContent=c.text;
+const scene=sceneAssets[current]||sceneAssets.start;
+$('sceneImage').src=scene.image;$('sceneImage').alt=scene.caption;$('sceneCaption').textContent=scene.caption;
+setSceneAudio(scene);$('choices').innerHTML=c.choices.map(([label,target])=>`<button class="choice" onclick="choose('${target}')">${label}　→</button>`).join('');$('progressBar').style.width=Math.min(100,12+history.length*13)+'%';localStorage.setItem('si-progress',JSON.stringify({story:currentStory,chapter:current,history}))}
+function choose(target){history.push(current);current=target;renderChapter()}
+function goBack(){if(history.length){current=history.pop();renderChapter()}else showPage('home')}
+function saveAndExit(){localStorage.setItem('si-progress',JSON.stringify({story:currentStory,chapter:current,history}));showPage('home')}
+function renderSaved(){let p;try{p=JSON.parse(localStorage.getItem('si-progress'))}catch(e){};let s=p&&stories[p.story];$('savedList').innerHTML=s?`<div class="book-card" style="max-width:500px"><div class="book-info"><div class="genre">ULTIMO SALVATAGGIO</div><h3>${s.title}</h3><p>Sezione: ${s.chapters[p.chapter]?.title||'Inizio'}</p><button class="text-link" onclick='startStory("${p.story}","${p.chapter}",${JSON.stringify(p.history)})'>Continua a leggere　→</button></div></div>`:'<div class="empty">Non hai ancora iniziato un libro. La tua prossima avventura ti aspetta in biblioteca.</div>'}
+
+function setSceneAudio(scene){
+ const music=$('musicAudio'),fx=$('effectAudio');
+ if(musicEnabled && scene.music && currentMusic!==scene.music){
+   currentMusic=scene.music;music.src=scene.music;music.volume=Number($('volume').value)*.38;
+   music.play().catch(()=>{$('audioNote').textContent='Per ascoltare la musica, aggiungi il file audio indicato nella cartella assets/audio.'});
+ }
+ if(sfxEnabled && scene.sfx){
+   fx.src=scene.sfx;fx.volume=Number($('volume').value);
+   fx.play().catch(()=>{$('audioNote').textContent='Effetti sonori predisposti: aggiungi i relativi file MP3 nella cartella assets/audio.'});
+ }
+}
+function toggleMusic(){
+ musicEnabled=!musicEnabled;$('musicToggle').classList.toggle('active',musicEnabled);
+ $('musicLabel').textContent=musicEnabled?'Colonna sonora attiva':'Attiva colonna sonora';
+ if(musicEnabled){const scene=sceneAssets[current]||sceneAssets.start;currentMusic='';setSceneAudio({...scene,sfx:null})}
+ else{$('musicAudio').pause();currentMusic=''}
+}
+function toggleSfx(){sfxEnabled=!sfxEnabled;$('sfxToggle').classList.toggle('active',sfxEnabled);$('sfxLabel').textContent=sfxEnabled?'Effetti sonori attivi':'Effetti sonori disattivati';if(!sfxEnabled)$('effectAudio').pause()}
+function setVolume(v){$('musicAudio').volume=Number(v)*.38;$('effectAudio').volume=Number(v)}
+
+renderLibrary();
+</script></body></html>
